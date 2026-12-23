@@ -26,6 +26,15 @@
 - [从 Windows 检查 TCP 连通性](2026/12/2026-12-22.md#windows-test) · [SSH 加固与回退步骤](2026/12/2026-12-22.md#ssh-check)
 - [宿主机与容器的三次 curl](2026/12/2026-12-23.md#three-curls) · [容器加入网络前后的对照](2026/12/2026-12-23.md#connect) · [为什么 127.0.0.11 不冲突](2026/12/2026-12-23.md#dns)
 
+## Docker 网络查询脚本
+
+在使用本机 Docker 的 Linux 宿主机上，从仓库根目录运行。[12 月 23 日的配对示例](2026/12/2026-12-23.md#netmap)说明了每一列的含义。
+
+| 想查什么 | 脚本 | 命令 |
+| --- | --- | --- |
+| 全部运行中容器的网络、网关、网桥和两端接口 | [docker-netmap.sh](scripts/docker-netmap.sh) | `sudo bash scripts/docker-netmap.sh` |
+| 一条宿主机 veth 对应哪个容器 | [vethwho.sh](scripts/vethwho.sh) | `sudo bash scripts/vethwho.sh`，按提示粘贴接口行 |
+
 ## 怎么使用这些笔记
 
 1. **先分清终端。** `bash` 在 Ubuntu ECS 上执行，`powershell` 在自己的 Windows 电脑上执行。沿用变量和函数的步骤放在同一终端完成。当天使用有 Docker 管理权限的终端。
