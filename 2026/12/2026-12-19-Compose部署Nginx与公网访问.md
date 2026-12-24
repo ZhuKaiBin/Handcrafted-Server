@@ -4,7 +4,7 @@
 
 **今天做了什么**　上午让 Nginx 在公网显示自己的网页，下午从进程、网络和挂载三个角度看容器。最有用的排障线索是报错前的一条 `cd /`。
 
-**怎么复习**　已部署的 ECS 做第 1 步，再跳到[第 3 步检查配置](#nginx-check)。新机先完成 [18 日的镜像和网络准备](2026-12-18.md)。下文使用 ECS 的 Bash，需有 Docker 和项目目录的操作权限，Windows 测试单独标明。
+**怎么复习**　已部署的 ECS 做第 1 步，再跳到[第 3 步检查配置](#nginx-check)。新机先完成 [18 日的镜像和网络准备](2026-12-18-Ubuntu安装Docker与镜像拉取排错.md)。下文使用 ECS 的 Bash，需有 Docker 和项目目录的操作权限，Windows 测试单独标明。
 
 ## 1. 09:04 · 看懂当时的终端
 
@@ -227,10 +227,10 @@ docker inspect -f '{{range .Mounts}}{{println .Source "->" .Destination "RW=" .R
 
 **我最后问**　先把今天的进度存下来，下次怎么继续？
 
-**当时约定的接续点**　从 Nginx 的真实存储位置继续。先看 `docker info`、`docker inspect` 与进程挂载，再用独立容器做数据保留实验。可以先做 [20 日复习实验](2026-12-20.md)，也可以直接看 [21 日实测](2026-12-21.md)。
+**当时约定的接续点**　从 Nginx 的真实存储位置继续。先看 `docker info`、`docker inspect` 与进程挂载，再用独立容器做数据保留实验。可以先做 [20 日复习实验](2026-12-20-Nginx只读挂载与文件持久化实验.md)，也可以直接看 [21 日实测](2026-12-21-Docker数据卷、CPU限额与Compose重建.md)。
 
 **查阅**　[Compose 配置解析](https://docs.docker.com/reference/cli/docker/compose/config/) · [一次性运行服务](https://docs.docker.com/reference/cli/docker/compose/run/) · [绑定挂载](https://docs.docker.com/engine/storage/bind-mounts/)
 
 ---
 
-[← 12 月 18 日](2026-12-18.md) · [笔记目录](../../README.md) · [12 月 20 日 →](2026-12-20.md)
+[← 12 月 18 日](2026-12-18-Ubuntu安装Docker与镜像拉取排错.md) · [笔记目录](../../README.md) · [12 月 20 日 →](2026-12-20-Nginx只读挂载与文件持久化实验.md)

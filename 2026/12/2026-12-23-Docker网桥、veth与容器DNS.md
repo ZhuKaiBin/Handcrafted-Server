@@ -48,7 +48,7 @@ Test-NetConnection -ComputerName $server -Port 22 -InformationLevel Quiet
 Test-NetConnection -ComputerName $server -Port 8088 -InformationLevel Quiet
 ```
 
-预期分别为 `False`、`True`。今天没有收到改后公网复测和新会话验证结果。单次 IPv4 测试只说明这个来源当时能否连接，IPv6 另查。需要回退时参照[昨天的 SSH 验收步骤](2026-12-22.md#ssh-check)。
+预期分别为 `False`、`True`。今天没有收到改后公网复测和新会话验证结果。单次 IPv4 测试只说明这个来源当时能否连接，IPv6 另查。需要回退时参照[昨天的 SSH 验收步骤](2026-12-22-ECS安全组与SSH访问控制.md#ssh-check)。
 
 <a name="filter"></a>
 
@@ -395,6 +395,8 @@ NF==5 {
 
 ## 9. 课程还有多少？下次从哪里继续？
 
+> **后续实测**　[24 日完成了三种网络模式的对照](2026-12-24-Docker网络模式、DNAT与TCP抓包.md#modes)，并[抓到了 8088 转到容器 80 的数据包](2026-12-24-Docker网络模式、DNAT与TCP抓包.md#capture)。[SSH 复测结果](2026-12-24-Docker网络模式、DNAT与TCP抓包.md#ssh)单独记录。下方保留 23 日的计划。
+
 **我问**　「咱们的学习课程还有多少，我看下，我把握下时间」
 
 **当天估算**　计划共 14 个阶段。第八阶段已讲到第 4 课，后面还有域名与 HTTPS、.NET 部署、数据库与备份、CI/CD、可观测性、故障排查六个阶段。按每次 45～60 分钟，当时估算含收尾约 14～20 次，每周 5 次约 3～4 周，按实操进度调整。
@@ -411,4 +413,4 @@ NF==5 {
 
 ---
 
-[← 12 月 22 日](2026-12-22.md) · [笔记目录](../../README.md)
+[← 12 月 22 日](2026-12-22-ECS安全组与SSH访问控制.md) · [笔记目录](../../README.md) · [12 月 24 日 →](2026-12-24-Docker网络模式、DNAT与TCP抓包.md)
