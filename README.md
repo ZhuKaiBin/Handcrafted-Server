@@ -4,7 +4,7 @@
 
 一台阿里云 ECS，从第一次拉取镜像到独立检查公网入口。每篇把当时遇到的问题、操作、回答和结果放在一起，方便隔一段时间再自己做一遍。
 
-**学到哪了**　[12 月 24 日 · 从一条 SYN 看懂 Docker 端口映射](2026/12/2026-12-24-Docker网络模式、DNAT与TCP抓包.md#capture) · 第八阶段已收尾。[下一课](2026/12/2026-12-24-Docker网络模式、DNAT与TCP抓包.md#next)从域名与 DNS 开始。
+**学到哪了**　[12 月 26 日 · 一个 Nginx 容器托管三个网站](2026/12/2026-12-26-DNS解析、Nginx虚拟主机与Windows-hosts.md#verify) · 第九阶段，Windows 浏览器已验证三个站点。[下次继续 DNS 与 HTTP Host 对比实验](2026/12/2026-12-26-DNS解析、Nginx虚拟主机与Windows-hosts.md#next)。
 
 **SSH 复测**　从当前 Windows 网络访问 ECS 公网 IPv4，22 不通，8088 可达。[Workbench 免密新会话的私网路径仍待确认](2026/12/2026-12-24-Docker网络模式、DNAT与TCP抓包.md#ssh)。
 
@@ -21,9 +21,11 @@
 | [12 月 22 日 · ECS 安全组](2026/12/2026-12-22-ECS安全组与SSH访问控制.md) | 哪些端口从自己的 Windows 电脑真能连上？ | 对照 Linux 监听、Docker 发布、云端规则和外部测试 |
 | [12 月 23 日 · Docker 网络与 DNS](2026/12/2026-12-23-Docker网桥、veth与容器DNS.md) | 宿主机 80 不通，为什么容器 80 能通？接入同一个网桥后能用名字访问吗？ | 对比三次 curl、容器加入网络前后的结果和 DNS 解析 |
 | [12 月 24 日 · Docker 网络模式与 TCP 抓包](2026/12/2026-12-24-Docker网络模式、DNAT与TCP抓包.md) | 为什么只有 Host 能通过回环访问 8088？谁先发 FIN？ | 对照命名空间编号，沿同一个 SYN 验证 DNAT，按连接读懂握手与 HTTP 304 |
+| [12 月 26 日 · DNS 与 Nginx 虚拟主机](2026/12/2026-12-26-DNS解析、Nginx虚拟主机与Windows-hosts.md) | 同一个 IP、同一个端口，为什么能看到三个网站？ | 只改 Host 得到五组结果，再用 Windows hosts 验证三个域名 |
 
 ## 按问题直接找命令
 
+- [Clash 与 DNS 查询](2026/12/2026-12-26-DNS解析、Nginx虚拟主机与Windows-hosts.md#dns) · [Nginx 主配置速查](2026/12/2026-12-26-DNS解析、Nginx虚拟主机与Windows-hosts.md#config) · [配置三个虚拟主机](2026/12/2026-12-26-DNS解析、Nginx虚拟主机与Windows-hosts.md#sites) · [Windows hosts 验证](2026/12/2026-12-26-DNS解析、Nginx虚拟主机与Windows-hosts.md#windows)
 - [弄懂 EOF、引号和重定向](2026/12/2026-12-18-Ubuntu安装Docker与镜像拉取排错.md#heredoc) · [排查镜像拉取超时](2026/12/2026-12-18-Ubuntu安装Docker与镜像拉取排错.md#pull)
 - [从零写出 Nginx 的三个文件](2026/12/2026-12-19-Compose部署Nginx与公网访问.md#nginx-files) · [只检查已部署的 Nginx](2026/12/2026-12-19-Compose部署Nginx与公网访问.md#nginx-check)
 - [不改正在使用的首页，试一次只读挂载](2026/12/2026-12-20-Nginx只读挂载与文件持久化实验.md#bind-lab)
